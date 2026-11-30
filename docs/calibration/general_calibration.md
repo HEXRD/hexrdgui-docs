@@ -192,6 +192,15 @@ See also the [Switching Between X-Ray Sources](../views.md#switching-between-x-r
 section in the Views documentation for how to switch source projections in
 the polar view outside of calibration.
 
+## Fit Report
+
+The Fast Powder, Composite, and Structureless calibration dialogs have a
+"Show Fit Report" button, which plots the 2θ residuals of each
+Debye-Scherrer ring (their relative spread, a histogram, and residuals vs
+η) along with a table of per-ring statistics. A trend in the residuals vs
+η can reveal a geometry error, such as an incorrect beam center. The plots
+can be saved (such as to PDF) with the save button in the toolbar.
+
 ## Advanced Options
 
 The calibration dialogs include advanced options that control the behavior
