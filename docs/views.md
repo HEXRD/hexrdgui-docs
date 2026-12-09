@@ -35,6 +35,33 @@ raw view:
   view of the region around the cursor. See
   [Zoom Dialog](#zoom-dialog) below.
 
+### Eiger Stream V2 Settings
+
+When Eiger Stream V2 images (from the dual-threshold Eiger detectors at
+CHESS) are loaded, an "Eiger Stream V2 Settings" group also appears in the
+raw view options:
+
+- **Threshold Setting**: Which image to use for each frame:
+    - **Threshold 1**: photons above the lower energy threshold.
+    - **Threshold 2**: photons above the upper energy threshold.
+    - **Difference**: `threshold_1 - multiplier * threshold_2`.
+- **Multiplier**: The multiplier used for "Difference". The appropriate
+  value depends on the experiment, and it may be greater or less than 1.
+
+The detector writes saturated pixels as the maximum value of the integer
+type (4294967295, or 2^32 - 1, for 32-bit data). Panel gaps and bad pixels
+also have this value, so exclude them with a panel buffer, such as the
+`chess-eiger-stream-v2` buffer (selected by name in the
+[panel buffer](configuration/instrument.md#panel-buffers) options).
+
+For "Difference", a pixel that is saturated in either threshold is set to
+that same saturated value, rather than computed from the expression, so it
+is still treated as saturated. Pixels at or above the detector's
+saturation level (in the instrument configuration) are counted by
+**Show Saturation**, and spots that reach it are dropped in fit grains.
+For this to work, the saturation level should be no higher than
+4294967295.
+
 ### Zoom Dialog
 
 Clicking "Show Zoom Dialog" opens an interactive zoom window.
