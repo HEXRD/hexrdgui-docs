@@ -255,13 +255,26 @@ After trial quaternions/fibers are generated, the completeness of
 each is computed using the omega and eta tolerances.
 
 The "Eta Mask" is used to mask out eta values near the omega rotation
-axis. The eta ranges that will be used are computed with the mask
-like so:
+axis (eta = ±90°), where spots are smeared out in omega. Reflections
+within that many degrees of eta = ±90° do not count toward the
+completeness, so the default of 5° excludes eta from 85° to 95° and
+from -95° to -85°. The eta ranges that will be used are computed with
+the mask like so:
 
 ```python
 (-90 + mask, 90 - mask)
 (90 + mask, 270 - mask)
 ```
+
+The eta mask does not change the eta-omega maps, and seeds may still be
+found inside the masked ranges. The masked ranges are shaded in the
+eta-omega map, so you can see which spots will not count toward the
+completeness.
+
+![Eta Mask Shading](img/eta_mask_shading.png)
+
+The eta mask is also used by Fit Grains, unless it is overridden in the
+[Fit Grains options](fit_grains.md#fitting-options).
 
 Note that the [Indexing Threshold](#indexing-threshold) is also
 used for computing the completeness of each trial fiber.

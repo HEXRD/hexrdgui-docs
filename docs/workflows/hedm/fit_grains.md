@@ -65,6 +65,14 @@ The "Threshold" should be set high enough so that background noise will not be
 falsely identified as a spot, but low enough so that valid spots will not be
 filtered out.
 
+By default, Fit Grains uses the
+[eta mask from Find Orientations](indexing.md#omega-and-eta-tolerances):
+reflections within that many degrees of eta = ±90° (near the omega
+rotation axis) are not fit, and they do not count toward the completeness.
+The eta mask that will be used is shown next to "Override eta mask". To use
+a different eta mask for Fit Grains, check "Override eta mask" and set its
+value. An eta mask of 0° includes all eta values.
+
 The "Refit" options are used to filter out reflections whose predicted values
 are too far away from the actual centroid before performing a final fit at the
 end. "Refit pixel scale" and "Refit ome step scale" are used to filter out
